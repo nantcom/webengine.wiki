@@ -38,3 +38,52 @@ Inside each page, define the location where the content can be changed using `nc
 When the page is served to visitor, `innerHTML` of the specified element will be replaced with content stored in the database. See [InjectContentPostProcessor](https://github.com/nantcom/webengine/blob/master/Core/Content/InjectContentPostProcessor.cs)
 
 NOTE: Each modification will always create a new row of ContentPart in the database. This allows versioning of the ContentPart.
+
+# ContentPage from Another ContentPage
+There will be a case when you want to include ContentPage in another ContentPage. This is when you want to make the "List" Page. For example, if you are creating a "Blog" page that lists all Blog Entries.
+
+In this case, we can use `Model.ContentService.GetPagesUnder` to find the pages under the specified URL. For the content, in addition to `ncweb-contentpart` add `ncweb-contentpageid` to specify Id of pages that hosts the content part.
+
+```html
+@foreach (var page in this.Model.ContentService.GetPagesUnder( "/blog"))
+{
+    <div class="carousel-item">
+        <article class="post item">
+            <div class="post-image">
+                <img src="assets/img/posts/post01.jpg" alt=""
+                        ncweb-editableimage="images/blog/@(page.Id)/carousel.png" >
+            </div>
+            <div class="post-content">
+                <span class="date text-muted">
+                    @(page.Created.ToString("dd MMMM yyyy"))
+                </span>
+                <h4>
+                    <a href="@(page.Url)"
+                        ncweb-contentpageid="@(page.Id)"
+                        ncweb-contentpart="Title">
+                        Road to success
+                    </a>
+                </h4>
+                <p ncweb-contentpageid="@(page.Id)"
+                    ncweb-contentpart="Intro">
+                    Molestie sit amet lectus non commodo. Praesent in dignissim lectus, eu suscipit diam. Donec vitae turpis dictum...
+                </p>
+                <a href="@(page.Url)" class="btn btn-primary btn-sm">
+                    Read more
+                </a>
+            </div>
+            <ul class="post-meta">
+                <li ncweb-contentpageid="@(page.Id)"
+                    ncweb-contentpart="Tags">
+                    <i class="li-usb1"></i>
+                    <a href="#">Sport</a>, <a href="#">Motivation</a>
+                </li>
+                <li>
+                    <i class="li-feedback"></i>
+                    - feedback
+                </li>
+            </ul>
+        </article>
+    </div>
+}
+```
