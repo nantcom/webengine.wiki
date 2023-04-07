@@ -16,7 +16,7 @@ For example, the following system will make the system generate Home Page at "/"
 }
 ```
 
-# ContentPart
+# ContentPart : Part of the page that can be modified
 Inside each page, define the location where the content can be changed using `ncweb-contentpart` attribute and specify a name for that piece of content as following example:
 
 ```html
@@ -39,10 +39,10 @@ When the page is served to visitor, `innerHTML` of the specified element will be
 
 NOTE: Each modification will always create a new row of ContentPart in the database. This allows versioning of the ContentPart.
 
-# ContentPage from Another ContentPage
-There will be a case when you want to include ContentPage in another ContentPage. This is when you want to make the "List" Page. For example, if you are creating a "Blog" page that lists all Blog Entries.
+# List of Pages under the same root URL (such as Blog List and Blog Post)
+There will be a case when you want to make the "List Page" or "Collection" inside another Page. For example, if you are creating a "Blog" page that lists all Blog posts or part of Home page which shows 5 of the latest blog items.
 
-In this case, we can use `Model.ContentService.GetPagesUnder` to find the pages under the specified URL. For the content, in addition to `ncweb-contentpart` add `ncweb-contentpageid` to specify Id of pages that hosts the content part.
+In this case, we can use `Model.ContentService.GetPagesUnder` to find the pages under the specified URL. For the content of pages loaded in this manner, add `ncweb-contentpageid` in addition to `ncweb-contentpart` to specify Id of the page that hosts the content part.
 
 ```html
 @foreach (var page in this.Model.ContentService.GetPagesUnder( "/blog"))
@@ -72,17 +72,6 @@ In this case, we can use `Model.ContentService.GetPagesUnder` to find the pages 
                     Read more
                 </a>
             </div>
-            <ul class="post-meta">
-                <li ncweb-contentpageid="@(page.Id)"
-                    ncweb-contentpart="Tags">
-                    <i class="li-usb1"></i>
-                    <a href="#">Sport</a>, <a href="#">Motivation</a>
-                </li>
-                <li>
-                    <i class="li-feedback"></i>
-                    - feedback
-                </li>
-            </ul>
         </article>
     </div>
 }
