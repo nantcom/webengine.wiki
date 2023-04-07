@@ -76,6 +76,15 @@ In this case, we can use `Model.ContentService.GetPagesUnder` to find the pages 
     </div>
 }
 ```
+# Making the images "Editable"
+Add `ncweb-editableimage` to allow the image to be changed. When user click on the images marked with this attribute, they will be asked to upload a new replacement image and there is a built-in cropping tool. Cropped image is uploaded to the location specified by the attribute. 
+
+```html
+<img src="assets/img/posts/post01.jpg" alt=""
+        ncweb-editableimage="images/blog/@(page.Id)/carousel.png" >
+```
+
+The value of `ncweb-editableimage` is the path under `wwwroot` where the updated image will be stored. The replacement image will be cropped to the same size as the original image using Cropper.js
 
 # Adding ContentPage to the list
 Now you have a "List" Page, it is normal to be able to add more pages to this list. Add `ncweb-editablecollection="/{base url}"` into the outer element which hosts the list and add `ncweb-collectionitem` to each items in the list.
