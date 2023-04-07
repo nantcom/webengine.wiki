@@ -77,7 +77,7 @@ In this case, we can use `Model.ContentService.GetPagesUnder` to find the pages 
 }
 ```
 # Making the images "Editable"
-Add `ncweb-editableimage` to allow the image to be changed. When user click on the images marked with this attribute, they will be asked to upload a new replacement image and there is a built-in cropping tool. Cropped image is uploaded to the location specified by the attribute. 
+Add `ncweb-editableimage` to allow the image to be changed. When user click on the images marked with this attribute, they will be asked to upload a new replacement image and there is a built-in cropping tool. 
 
 ```html
 <img src="assets/img/posts/post01.jpg" alt=""
