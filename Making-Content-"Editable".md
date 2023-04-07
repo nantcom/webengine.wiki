@@ -87,3 +87,20 @@ In this case, we can use `Model.ContentService.GetPagesUnder` to find the pages 
     </div>
 }
 ```
+
+# Adding ContentPage to the list
+Now you have a "List" Page, it is normal to be able to add more pages to this list. Add `ncweb-editablecollection="/{base url}"` into the outer element which hosts the list and add `ncweb-collectionitem` to each items in the list.
+
+```cshtml
+<div class="container"
+     ncweb-editablecollection="/blog">
+
+     @foreach (var page in this.Model.ContentService.GetPagesUnder( "/blog"))
+     {
+         <div class="carousel-item"
+              ncweb-collectionitem>
+              ...
+         </div>
+     }
+</div>
+```
