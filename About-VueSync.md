@@ -38,16 +38,13 @@ public class HomeModel : IVueModel
 
 🟩 Generate Vue Data Model class (see [Vue QuickStart](https://vuejs.org/guide/quick-start.html#using-vue-from-cdn)) which also exposes `Increment` method. So you can use `v-on:click="Increment"` to call the Increment Method defined on the `HomeModel` class 
 
-🟩 The generated Vue Data Model gets injected into the page which will be sent to Browser automatically.
-
-🟩 The generated `Increment` Vue method will serialize the current state of the client-side data model (containing only the `Counter` property as
-specified by `VueSyncMethod` Attribute) and HTTP POST to the generated endpoint
+🟩 The generated `Increment` Vue method will serialize the current state of the client-side data model (containing only the `Counter` property as specified by `VueSyncMethod` Attribute) and HTTP POST to the generated endpoint
 
 🟩 Handler on the server side will then load the state into *new* instance of `HomeModel` and call the `Increment` method.
 
 🟩 After the method was called, the mutated state of `HomeModel` will be sent back to the client. And Vue will update UI and bindings accordingly.
 
 
-As you can see, the DOM update is entirely done in Browser, the state remains in Browser but C# logic can happen on Server and Server remains stateless as it should be.
+As you can see, the DOM update is entirely done in Browser, the state remains in Browser but C# logic can happen on Server and Server remains stateless.
 
 The only imperfections remaining is we still have to attach the `VueSyncMethod` attribute and also specify required/mutated properties - we hope to make this automatic using SourceGen in the future.
