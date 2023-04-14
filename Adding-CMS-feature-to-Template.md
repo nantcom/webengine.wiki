@@ -106,6 +106,12 @@ Now you have a "List" Page, it is normal to be able to add more pages to this li
 # Block Editing
 On the pages where the full content of the page can be edited, such as Blog or News, it is more desirable to use Block Style Editor instead of directly editing the HTML content. This can be done by adding `ncweb-blockcontent` to specify that the element will host the block editor as well as full-page content.
 
+The editor we use is [Editor.js](https://github.com/editor-js) with the following tools:
+* [ColorPlugin](https://www.npmjs.com/package/editorjs-text-color-plugin)
+* [Table](https://github.com/4rw44z/editorjs-table)
+* [Image](https://github.com/editor-js/image)
+* [CodeTool](https://github.com/paraswaykole/editor-js-code)
+
 ```cshtml
 <!-- Post / Single -->
 <article class="post single">
@@ -123,6 +129,4 @@ On the pages where the full content of the page can be edited, such as Blog or N
 
 </article>
 ```
-
-![image](https://user-images.githubusercontent.com/7698652/232077858-848d004a-fc24-44f2-ab7c-fbf1d0d1f4f9.png)
-
+![image](https://user-images.githubusercontent.com/7698652/232077978-875ccf23-d1cb-430d-92e8-35091dae9648.png)
