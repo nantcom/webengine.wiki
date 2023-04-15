@@ -110,7 +110,7 @@ The editor we use is [Editor.js](https://github.com/editor-js) with the followin
 * [ColorPlugin](https://www.npmjs.com/package/editorjs-text-color-plugin)
 * [Table](https://github.com/4rw44z/editorjs-table)
 * [Image](https://github.com/editor-js/image)
-* [CodeTool](https://github.com/paraswaykole/editor-js-code)
+* [CodeFlask](https://github.com/kazzkiq/CodeFlask#usage)
 
 ```cshtml
 <!-- Post / Single -->
