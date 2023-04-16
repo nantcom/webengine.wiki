@@ -1,5 +1,5 @@
-# Background
-
+# General
+* [About the Project](https://github.com/nantcom/webengine/wiki)
 
 # Using the Engine
 * [Getting Started](https://github.com/nantcom/webengine/wiki/Getting-Started)
