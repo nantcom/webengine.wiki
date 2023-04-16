@@ -17,6 +17,8 @@ For example, the following system will make the system generate Home Page at "/"
 ```
 
 # ContentPart : Part of the page that can be modified
+![image](https://user-images.githubusercontent.com/7698652/232305492-64ea7cf0-06ce-4d42-a09c-12a2c0334264.gif)
+
 Inside each page, define the location where the content can be changed using `ncweb-contentpart` attribute and specify a name for that piece of content as following example:
 
 ```html
@@ -27,6 +29,7 @@ Inside each page, define the location where the content can be changed using `nc
     </h1>
     <div class="btn-group" data-local-scroll
             ncweb-contentpart="Buttons">
+
         <a class="btn btn-primary">
             Our portfolio
         </a>
@@ -34,11 +37,6 @@ Inside each page, define the location where the content can be changed using `nc
     </div>
 </div>
 ```
-
-![image](https://user-images.githubusercontent.com/7698652/232281200-d4ef5787-40fd-4b57-8d8a-3dced38a3938.png)
-
-![image](https://user-images.githubusercontent.com/7698652/232280922-a137abfb-c902-4bcd-86fb-c5d5b3c4fbc6.png)
-
 When the page is served to visitor, `innerHTML` of the specified element will be replaced with content stored in the database. See [InjectContentPostProcessor](https://github.com/nantcom/webengine/blob/master/Core/Content/InjectContentPostProcessor.cs)
 
 ## Notes about editing:
