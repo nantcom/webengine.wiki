@@ -44,6 +44,9 @@ public class HomeModel : IVueModel
 
 As you can see, the DOM update is entirely done in Browser, the state remains in Browser but C# logic happens on Server while Server remains stateless.
 
+## What about pure function? (function which does not mutate state)
+This kind of functions are `VueSyncCallable` - see more on: [Call C# From JavaScript](https://github.com/nantcom/webengine/wiki/Call-C%23-from-JavaScript)
+
 # Some Background on why we invented it
 When we tried Blazor Server, we are very spoiled from being able to use C# everywhere and the fact that we do not have to create any API endpoints for clients. But we are not satisfied that all tiny DOM changes require a round-trip to the server
 
@@ -52,6 +55,3 @@ So we came up with the idea of [VueZor](https://github.com/nantcom/vuezor) - whe
 VueSync iterates on that idea to make it run off normal HTTP Requests and no dependency on Blazor
 
 The only imperfections remaining is we still have to attach the `VueSyncMethod` attribute and also specify required/mutated properties - we hope to make this automatic using SourceGen in the future.
-
-## What about pure function? (function which does not mutate state)
-This kind of functions are `VueSyncCallable` - see more on: [Call C# From JavaScript](https://github.com/nantcom/webengine/wiki/Call-C%23-from-JavaScript)
