@@ -34,9 +34,14 @@ Inside each page, define the location where the content can be changed using `nc
     </div>
 </div>
 ```
+
+![image](https://user-images.githubusercontent.com/7698652/232281200-d4ef5787-40fd-4b57-8d8a-3dced38a3938.png)
+
 ![image](https://user-images.githubusercontent.com/7698652/232280922-a137abfb-c902-4bcd-86fb-c5d5b3c4fbc6.png)
 
-*NOTE:* there is no "toolbar" and the user is not expected to add any text styles to the design. Try to keep the ContentPart into smaller blocks, preferably just one HTML Tag in order to preserve the design. However, using `CTRL+B` to make a bold text is still possible since it was handled by the browser.
+*NOTE:* there is no "toolbar" and the user is not expected to add any text styles to the design. Try to keep the ContentPart into smaller blocks, preferably just one HTML Tag in order to preserve the design.
+
+However, using `CTRL+B` to make a bold text is still possible since it was handled by the browser and advanced user can also use F12 Developer tool to modify HTML code directly, this is intentional.
 
 When the page is served to visitor, `innerHTML` of the specified element will be replaced with content stored in the database. See [InjectContentPostProcessor](https://github.com/nantcom/webengine/blob/master/Core/Content/InjectContentPostProcessor.cs)
 
