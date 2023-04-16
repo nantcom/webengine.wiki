@@ -118,7 +118,7 @@ Please note that you need to specify `background-image` in the style attribute a
 * For background images, if the path is `.png` but the user chose to upload a `.jpg` file, the file will still be saved with a `.png` extension when uploaded. This is intentional and the engine will automatically convert all images to webp in the future. 
 
 # Create a new Page in a List and Remove Page from a List
-Now you have a "List" of Pages, it is normal to be able to add more pages to this list. Add `ncweb-editablecollection="/{base url}"` into the outer element which hosts the list and add `ncweb-collectionitem` to each items in the list.
+Now you have a "List" of Pages, it is normal to be able to add more pages to this list. Add `ncweb-editablecollection="/{base url}"` into the outer element which hosts the list and add `ncweb-collectionitem` to each items in the list. This will make the engine add "Create Page" and "Delete Page" button into the list. `itemid` attribute is required to support Delete Page function.
 
 ```cshtml
 <div class="container"
@@ -127,7 +127,7 @@ Now you have a "List" of Pages, it is normal to be able to add more pages to thi
      @foreach (var page in this.Model.ContentService.GetPagesUnder( "/blog"))
      {
          <div class="carousel-item"
-              ncweb-collectionitem>
+              ncweb-collectionitem itemid="@(page.Id)">
               ...
          </div>
      }
@@ -136,6 +136,30 @@ Now you have a "List" of Pages, it is normal to be able to add more pages to thi
 
 ![image](https://user-images.githubusercontent.com/7698652/232280681-744bb0e7-b87f-4837-866f-ad479aa97cac.png)
 
+# Change the Created Date of the List Item
+You can make the template support changing the Page Create date by adding `ncweb-itemdate` attribute. The value of `ncb-itemdate` must be the current value of the Page's `Create` Property.
+
+In order to match the template's view of the create date, specify the same date format in `ncweb-itemdateformat` - the editor will replace the contents of the HTML element with a new value formatted by the server using the specified date format.
+
+```cshtml
+<div class="carousel-item" ncweb-collectionitem itemid="@(page.Id)">
+    <article class="post item">
+        <div class="post-image">
+            <img src="assets/img/posts/post01.jpg" alt=""
+                    ncweb-editableimage="images/blog/@(page.Id)/carousel.png">
+        </div>
+        <div class="post-content">
+            <div class="date text-muted"
+                    ncweb-itemdate="@(page.Created.ToUnixTimeMilliseconds())"
+                    ncweb-itemdateformat="dd MMMM yyyy">
+                @(page.Created.ToString("dd MMMM yyyy"))
+            </div>
+            ...
+        </div>
+    </article>
+</div>
+```
+![image](https://user-images.githubusercontent.com/7698652/232298975-e433052f-5a34-4052-870b-9ebcbd9fa510.png)
 
 # Block Editing
 On the pages where the full content of the page can be edited, such as Blog or News, it is more desirable to use Block Style Editor instead of directly editing the HTML content. This can be done by adding `ncweb-blockcontent` to specify that the element will host the block editor as well as full-page content.
