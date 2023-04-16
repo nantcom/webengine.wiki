@@ -77,14 +77,33 @@ In this case, we can use `Model.ContentService.GetPagesUnder` to find the pages 
 }
 ```
 # Allow Images to be changed
-Add `ncweb-editableimage` to allow the image to be changed. When users click on the images marked with this attribute, they will be asked to upload a new replacement image and there is a built-in cropping tool. 
+## Images in <img> tag
+Add `ncweb-editableimage` to allow the image to be changed. When users click on the images marked with this attribute, they will be asked to upload a new replacement image and there is a built-in cropping tool based on [Croppie](http://foliotek.github.io/Croppie/). 
 
 ```html
 <img src="assets/img/posts/post01.jpg" alt=""
         ncweb-editableimage="images/blog/@(page.Id)/carousel.png" >
 ```
+The value of `ncweb-editableimage` is the path under `wwwroot` where the updated image will be stored. The replacement image will be cropped to the same size as the original image and will be saved as PNG. It is advisable to always specify the path with .png extension. Images will be automatically converted to WEBP or JPG when processed by the engine in the future.
 
-The value of `ncweb-editableimage` is the path under `wwwroot` where the updated image will be stored. The replacement image will be cropped to the same size as the original image using Cropper.js
+Please note that you need to specify `src` attribute, this will serve as the default image.
+
+## Background images
+Add `ncweb-editablebackground` to allow the background image to be changed. The editor will add a small button to let the user select a new replacement image. The replacement image is uploaded as-is without cropping.
+
+```html
+<!-- BG Image -->
+<div class="bg-image"
+        ncweb-editablebackground="/images/home/pricing.png"
+        style="background-image: url('assets/img/photos/photograph_bg02.jpg')"></div>
+```
+
+Please note that you need to specify `background-image` in the style attribute as well, this will serve as the default image.
+
+## Quirks
+* Even though the path does not prefix with `/` (such as: **img/post01.jpg**, which would mean the browser would request `/blog/img/post01.jpg` if the URL of the page is /blog/post1) - the engine will always output path prefix with `/` to make sure we are referring to the correct image. 
+
+* For background images, if the path is `.png` but the user chose to upload a `.jpg` file, the file will still be saved with a `.png` extension when uploaded. This is intentional and the engine will automatically convert all images to webp in the future. 
 
 # Adding ContentPage to the list
 Now you have a "List" Page, it is normal to be able to add more pages to this list. Add `ncweb-editablecollection="/{base url}"` into the outer element which hosts the list and add `ncweb-collectionitem` to each items in the list.
