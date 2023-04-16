@@ -34,10 +34,13 @@ Inside each page, define the location where the content can be changed using `nc
     </div>
 </div>
 ```
+![image](https://user-images.githubusercontent.com/7698652/232280922-a137abfb-c902-4bcd-86fb-c5d5b3c4fbc6.png)
+
+*NOTE:* there is no "toolbar" and the user is not expected to add any text styles to the design. Try to keep the ContentPart into smaller blocks, preferably just one HTML Tag in order to preserve the design. However, using `CTRL+B` to make a bold text is still possible since it was handled by the browser.
 
 When the page is served to visitor, `innerHTML` of the specified element will be replaced with content stored in the database. See [InjectContentPostProcessor](https://github.com/nantcom/webengine/blob/master/Core/Content/InjectContentPostProcessor.cs)
 
-NOTE: Each modification will always create a new row of ContentPart in the database. This allows versioning of the ContentPart.
+**NOTE:** Each modification from the same page load will always create a new row of ContentPart in the database - this allows versioning of the ContentPart. To ensure that we are not creating too many versions, if the user edit the content multiple times, they will be updating the same content part row in the database. However, if they refresh the page and edit the content again - they will create a new version (and subsequent edit will updates that version)
 
 # List of Pages under the same root URL (such as Blog List and Blog Post)
 There will be a case when you want to make the "List Page" or "Collection" inside another Page. For example, if you are creating a "Blog" page that lists all Blog posts or part of Home page which shows 5 of the latest blog items.
@@ -76,8 +79,11 @@ In this case, we can use `Model.ContentService.GetPagesUnder` to find the pages 
     </div>
 }
 ```
+
+![image](https://user-images.githubusercontent.com/7698652/232280748-6907f7c6-6cd9-4ae2-bcb9-562dd3ad502e.png)
+
 # Allow Images to be changed
-## Images in <img> tag
+## Images in `<img>` tag
 Add `ncweb-editableimage` to allow the image to be changed. When users click on the images marked with this attribute, they will be asked to upload a new replacement image and there is a built-in cropping tool based on [Croppie](http://foliotek.github.io/Croppie/). 
 
 ```html
@@ -105,8 +111,8 @@ Please note that you need to specify `background-image` in the style attribute a
 
 * For background images, if the path is `.png` but the user chose to upload a `.jpg` file, the file will still be saved with a `.png` extension when uploaded. This is intentional and the engine will automatically convert all images to webp in the future. 
 
-# Adding ContentPage to the list
-Now you have a "List" Page, it is normal to be able to add more pages to this list. Add `ncweb-editablecollection="/{base url}"` into the outer element which hosts the list and add `ncweb-collectionitem` to each items in the list.
+# Create a new Page in a List and Remove Page from a List
+Now you have a "List" of Pages, it is normal to be able to add more pages to this list. Add `ncweb-editablecollection="/{base url}"` into the outer element which hosts the list and add `ncweb-collectionitem` to each items in the list.
 
 ```cshtml
 <div class="container"
@@ -121,6 +127,9 @@ Now you have a "List" Page, it is normal to be able to add more pages to this li
      }
 </div>
 ```
+
+![image](https://user-images.githubusercontent.com/7698652/232280681-744bb0e7-b87f-4837-866f-ad479aa97cac.png)
+
 
 # Block Editing
 On the pages where the full content of the page can be edited, such as Blog or News, it is more desirable to use Block Style Editor instead of directly editing the HTML content. This can be done by adding `ncweb-blockcontent` to specify that the element will host the block editor as well as full-page content.
