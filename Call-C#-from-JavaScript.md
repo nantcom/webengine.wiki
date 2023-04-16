@@ -1,5 +1,7 @@
 # VueCallableMethod
-You can expose functions which accepts a single parameter in classes which implements `IVueModel` as an API. The following sample class which make VueSync system expose the method as `/__vuesync/NC.WebEngine.Core.Editor.EditorVueModel/call/SavePart` POST endpoint:
+You can expose functions which accepts a single parameter in classes which implements `IVueModel` as an pesudo-API.
+
+The following sample class will make VueSync system expose the method as `/__vuesync/NameSpace.EditorVueModel/call/SavePart` POST endpoint:
 
 ```csharp
 public class EditableCollectionVueModel : IVueModel
@@ -24,8 +26,7 @@ public class EditableCollectionVueModel : IVueModel
 }
 ```
 
-# Why not expose all services?
-
-The idea of exposing Services as API is tempting and very trivial to do since we already did it with VueCallableMethod.
+# Why not expose all Services?
+The idea of exposing Services as API is tempting and very trivial to do since we already did it with VueCallableMethod. Moreover, we found that in many cases `IVueModel` is used solely for proxying the call to Service.
 
 However, we decided that it could lead to a pitfall where we lost track of which services are being used by which page. By making sure we have one C# model per page, we can ensure that all the business logic for all pages is handled by the C# model and not on JavaScript and we know exactly where to look for problems when we needed to.
