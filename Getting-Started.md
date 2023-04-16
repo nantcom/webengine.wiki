@@ -183,4 +183,4 @@ Put the "different content" in `Views\Home.cshtml` and `Views\Blog-Item.cshtml` 
 That's it
 
 # 4) Add CMS Feature
-The website is ready to go at this state but it will lacks Content Management Features. Follow instructions in (Adding CMS Feature to Template)[https://github.com/nantcom/webengine/wiki/Adding-CMS-feature-to-Template] to make the website "Editable"
+The website is ready to go at this state but it will lacks Content Management Features. Follow instructions in [Adding CMS Feature to Template](https://github.com/nantcom/webengine/wiki/Adding-CMS-feature-to-Template) to make the website "Editable"
