@@ -39,13 +39,14 @@ Inside each page, define the location where the content can be changed using `nc
 
 ![image](https://user-images.githubusercontent.com/7698652/232280922-a137abfb-c902-4bcd-86fb-c5d5b3c4fbc6.png)
 
-*NOTE:* there is no "toolbar" and the user is not expected to add any text styles to the design. Try to keep the ContentPart into smaller blocks, preferably just one HTML Tag in order to preserve the design.
-
-However, using `CTRL+B` to make a bold text is still possible since it was handled by the browser and advanced user can also use F12 Developer tool to modify HTML code directly, this is intentional.
-
 When the page is served to visitor, `innerHTML` of the specified element will be replaced with content stored in the database. See [InjectContentPostProcessor](https://github.com/nantcom/webengine/blob/master/Core/Content/InjectContentPostProcessor.cs)
 
-**NOTE:** Each modification from the same page load will always create a new row of ContentPart in the database - this allows versioning of the ContentPart. To ensure that we are not creating too many versions, if the user edit the content multiple times, they will be updating the same content part row in the database. However, if they refresh the page and edit the content again - they will create a new version (and subsequent edit will updates that version)
+## Notes about editing:
+* there is no "toolbar" and the user is not expected to add any text styles to the design. Try to keep the ContentPart into smaller blocks, preferably just one HTML Tag in order to preserve the design.
+
+* using `CTRL+B` to make a bold text is still possible since it was handled by the browser and advanced users can also use F12 Developer tool to modify HTML code directly, this is intentional.
+
+* When saving changes, the engine will create a new row of `ContentPart` in the database - this allows versioning. However, to ensure that we are not creating too many versions, multiple changes from the same page load will always update the same version.
 
 # List of Pages under the same root URL (such as Blog List and Blog Post)
 There will be a case when you want to make the "List Page" or "Collection" inside another Page. For example, if you are creating a "Blog" page that lists all Blog posts or part of Home page which shows 5 of the latest blog items.
