@@ -39,6 +39,19 @@ Inside each page, define the location where the content can be changed using `nc
 ```
 When the page is served to visitor, `innerHTML` of the specified element will be replaced with content stored in the database. See [InjectContentPostProcessor](https://github.com/nantcom/webengine/blob/master/Core/Content/InjectContentPostProcessor.cs)
 
+## Issues with Clickable Elements
+Elements that can be clicked such as Links will have a specific issue with Editing. The issue being the "Space" key was handled by Browser and the user cannot type in Space. If you have an element with this space issue, add `spaceissue` attribute to implement the workaround.
+
+```cshtml
+<h4>
+    <a href="@(page.Url)" spaceissue
+        ncweb-contentpageid="@(page.Id)"
+        ncweb-contentpart="Title">
+        Road to success
+    </a>
+</h4>
+```
+
 ## Notes about editing:
 * there is no "toolbar" and the user is not expected to add any text styles to the design. Try to keep the ContentPart into smaller blocks, preferably just one HTML Tag in order to preserve the design.
 
