@@ -42,3 +42,12 @@ Following Configuration sections are required
 
 ### Important Notes:
 * If you plan to use the same directory with multiple websites, make sure to set `IsUseSiteSpecificRole` to true and not reuse `SiteId`. Otherwise, users with Roles in the directory will have the same role for all sites which share the directory. This is due to the Role being implemented using Directory Extension for Azure AD B2C. (Unlike Azure AD which has built-in support for role)
+
+# Register the first Admin
+Visit `/__admin/selfenroll` to Register yourself as admin. The enroll key is written to `selfenrollkey.txt` in the Current Directory of the running web application.
+
+![image](https://user-images.githubusercontent.com/7698652/232664701-42fa27c8-123d-49a0-96c9-b96bec28494c.png)
+
+After you are an admin, you can get the current enrollment code by visiting this page again. Note that each time any user with Admin Role visits this page the code will be re-generated.
+
+![image](https://user-images.githubusercontent.com/7698652/232667666-67f65a68-c0ec-4f11-9f36-2834aa43ee1b.png)
